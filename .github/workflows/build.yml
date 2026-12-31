@@ -12,6 +12,10 @@ jobs:
   build:
     runs-on: ubuntu-24.04
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v4
@@ -25,14 +29,43 @@ jobs:
       - name: Instalar Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: true
-
-      - name: Instalar Android SDK 37
+      - name: Configurar Android SDK e aceitar licenças
         run: |
-          sdkmanager --channel=1 "platforms;android-37.0"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "Procurando sdkmanager..."
+
+          SDKMANAGER="$(command -v sdkmanager || true)"
+
+          if [ -z "$SDKMANAGER" ]; then
+            for CANDIDATE in \
+              "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+              "$ANDROID_HOME/cmdline-tools/bin/sdkmanager"
+            do
+              if [ -x "$CANDIDATE" ]; then
+                SDKMANAGER="$CANDIDATE"
+                break
+              fi
+            done
+          fi
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERRO: sdkmanager não encontrado."
+            find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -20
+            exit 1
+          fi
+
+          echo "Usando: $SDKMANAGER"
+          chmod +x "$SDKMANAGER"
+
+          echo "Aceitando licenças..."
+          yes | "$SDKMANAGER" --licenses
+
+          echo "Instalando Android SDK 37..."
+          "$SDKMANAGER" --channel=1 "platforms;android-37.0"
+
+          echo "Verificando plataforma instalada..."
+          test -d "$ANDROID_HOME/platforms/android-37.0"
+          ls -la "$ANDROID_HOME/platforms"
 
       - name: Preparar assinatura de teste
         run: |
