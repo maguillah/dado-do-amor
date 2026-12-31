@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Dado do Amor</string>
+    <string name="app_subtitle">Um Ano de Nós</string>
+    <string name="cd_magic_die">Dado mágico dourado em 3D</string>
+    <string name="cd_music_on">Desligar música romântica</string>
+    <string name="cd_music_off">Ligar música romântica</string>
+    <string name="cd_personalize">Abrir área discreta de personalização</string>
+    <string name="cd_back">Voltar</string>
+    <string name="cd_couple_photo">Foto do casal</string>
+    <string name="cd_decoy_photo">Opção de foto do desafio</string>
+    <string name="cd_hold_heart">Segure este coração para confirmar o abraço</string>
+    <string name="cd_side_lit">Lado %1$d concluído e aceso em dourado</string>
+    <string name="cd_side_unlit">Lado %1$d ainda não concluído</string>
+</resources>

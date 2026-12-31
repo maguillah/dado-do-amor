@@ -1,0 +1,6 @@
+{
+  "name": "Dado do Amor",
+  "description": "Uma surpresa romântica de um ano de casamento com dado mágico 3D, seis desafios interativos, personalização local e revelação final com foto e declaração.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
