@@ -55,7 +55,6 @@ jobs:
           fi
 
           echo "Usando: $SDKMANAGER"
-          chmod +x "$SDKMANAGER"
 
           echo "Aceitando licenças..."
           yes | "$SDKMANAGER" --licenses
