@@ -27,11 +27,12 @@ jobs:
 
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
 
       - name: Instalar Android SDK 37
         run: |
           sdkmanager --channel=1 "platforms;android-37.0"
-          yes | sdkmanager --licenses || true
 
       - name: Preparar assinatura de teste
         run: |
@@ -69,8 +70,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
-          name: Dado do Amor - APK ${{
-            github.run_number }}
+          name: Dado do Amor - Build ${{ github.run_number }}
           files: release/DadoDoAmor.apk
           overwrite_files: true
           make_latest: true
